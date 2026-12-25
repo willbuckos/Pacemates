@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PaceMates colour schemes</title>
+<style>
+  body { margin: 0; background: #111214; color: #eee; font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  header { padding: 16px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  h1 { font-size: 1.1rem; margin: 0 auto 0 0; }
+  select { font: inherit; padding: 6px 8px; border-radius: 8px; background: #222; color: #eee; border: 1px solid #333; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 16px; padding: 0 16px 24px; }
+  figure { margin: 0; }
+  figcaption { display: flex; justify-content: space-between; align-items: center; padding: 0 2px 8px; font-weight: 600; }
+  figcaption a { color: #9ab8ff; font-weight: 500; font-size: .85rem; }
+  iframe { width: 100%; height: 720px; border: 1px solid #333; border-radius: 14px; background: #000; }
+</style></head><body>
+<header><h1>PaceMates colour schemes</h1>
+  <label>Page <select id="page">
+    <option value="/">Events</option><option value="/explore">Explore</option><option value="/compete">Compete</option>
+    <option value="/leaderboard">Leaderboard</option><option value="/account">Profile</option></select></label></header>
+<div class="grid" id="grid"></div>
+<script>
+  var T = [['midnight', 'Midnight (current)'], ['graphite', 'Graphite'], ['slate', 'Slate'], ['storm', 'Storm'], ['ash', 'Ash (soft grey)'], ['steel', 'Steel (light)'], ['nordic', 'Nordic (light)']];
+  function draw() {
+    var p = document.getElementById('page').value;
+    document.getElementById('grid').innerHTML = T.map(function (t) {
+      return '<figure><figcaption>' + t[1] + ' <a href="/?theme=' + t[0] + '#' + p + '" target="_top">Use this one</a></figcaption><iframe loading="lazy" src="/?frame=1&theme=' + t[0] + '#' + p + '"></iframe></figure>';
+    }).join('');
+  }
+  document.getElementById('page').onchange = draw; draw();
+</script></body></html>

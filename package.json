@@ -1,0 +1,9 @@
+{
+  "name": "pacemates",
+  "version": "0.1.0",
+  "description": "Walk or run together with people anywhere in the world, live.",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}

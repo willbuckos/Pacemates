@@ -1,0 +1,12 @@
+# private data: never upload (accounts, voice clips, photos, backups)
+data.json
+data.json.*
+import.json*
+voice/
+photos/
+backups/
+explore-cache.json*
+*.damaged-*
+node_modules/
+.DS_Store
+.claude/
